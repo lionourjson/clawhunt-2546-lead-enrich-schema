@@ -1,0 +1,1736 @@
+[
+  {
+    "case_id": "C01",
+    "lead_input": {
+      "company_name": "示例科技有限公司（虚构）",
+      "website": "https://example-c01.invalid",
+      "source_channel": "referral",
+      "sales_note": "客户对产业资源对接有明确意向（已脱敏）"
+    },
+    "industry_dict": [
+      "IND-MFG-01",
+      "IND-AI-02",
+      "IND-NEW-03",
+      "IND-MED-04",
+      "IND-LOG-05"
+    ],
+    "tag_dict": [
+      "智能制造",
+      "工业互联网",
+      "新能源",
+      "跨境出海",
+      "专精特新",
+      "供应链协同",
+      "医疗器械",
+      "数字孪生"
+    ],
+    "source_docs": [
+      {
+        "doc_id": "DOC-01-1",
+        "source": "官网公开介绍",
+        "content": "示例科技有限公司（虚构）成立于2016年，总部位于苏州，所属行业IND-MFG-01，专注精密数控机床与工业自动化产线研发交付。 当前规模200-499人。"
+      },
+      {
+        "doc_id": "DOC-01-2",
+        "source": "公开招采与园区年报",
+        "content": "示例科技有限公司（虚构）处于成长期阶段，核心标签涵盖智能制造、专精特新，官网展示规模为200-499人。"
+      }
+    ],
+    "expected_output": {
+      "fields": [
+        {
+          "field_key": "industry_code",
+          "value": "IND-MFG-01",
+          "source_refs": [
+            "DOC-01-1"
+          ],
+          "confidence": 0.95,
+          "note": "来自官网行业描述"
+        },
+        {
+          "field_key": "main_business",
+          "value": "专注精密数控机床与工业自动化产线研发交付。",
+          "source_refs": [
+            "DOC-01-1"
+          ],
+          "confidence": 0.92,
+          "note": "不超过80字主营概括"
+        },
+        {
+          "field_key": "company_stage",
+          "value": "成长期",
+          "source_refs": [
+            "DOC-01-2"
+          ],
+          "confidence": 0.88,
+          "note": "来自园区公开信息"
+        },
+        {
+          "field_key": "employee_range",
+          "value": "200-499人",
+          "source_refs": [
+            "DOC-01-1"
+          ],
+          "confidence": 0.85,
+          "note": "官网公开人数区间"
+        },
+        {
+          "field_key": "founded_year",
+          "value": 2016,
+          "source_refs": [
+            "DOC-01-1"
+          ],
+          "confidence": 0.96,
+          "note": "公开成立年份"
+        },
+        {
+          "field_key": "city",
+          "value": "苏州",
+          "source_refs": [
+            "DOC-01-1"
+          ],
+          "confidence": 0.96,
+          "note": "公开总部城市"
+        },
+        {
+          "field_key": "tags",
+          "value": [
+            "智能制造",
+            "专精特新"
+          ],
+          "source_refs": [
+            "DOC-01-2"
+          ],
+          "confidence": 0.9,
+          "note": "匹配S2-TAX标签字典"
+        }
+      ],
+      "conflicts": [],
+      "not_found": [
+        "products",
+        "website"
+      ]
+    }
+  },
+  {
+    "case_id": "C02",
+    "lead_input": {
+      "company_name": "星云数科（虚构）",
+      "website": "https://example-c02.invalid",
+      "source_channel": "referral",
+      "sales_note": "客户对产业资源对接有明确意向（已脱敏）"
+    },
+    "industry_dict": [
+      "IND-MFG-01",
+      "IND-AI-02",
+      "IND-NEW-03",
+      "IND-MED-04",
+      "IND-LOG-05"
+    ],
+    "tag_dict": [
+      "智能制造",
+      "工业互联网",
+      "新能源",
+      "跨境出海",
+      "专精特新",
+      "供应链协同",
+      "医疗器械",
+      "数字孪生"
+    ],
+    "source_docs": [
+      {
+        "doc_id": "DOC-02-1",
+        "source": "官网公开介绍",
+        "content": "星云数科（虚构）成立于2019年，总部位于上海，所属行业IND-AI-02，面向园区与制造企业提供工业视觉质检与数据中台软件。 当前规模100-199人。"
+      },
+      {
+        "doc_id": "DOC-02-2",
+        "source": "公开招采与园区年报",
+        "content": "星云数科（虚构）处于B轮阶段，核心标签涵盖工业互联网、数字孪生，官网展示规模为100-199人。"
+      }
+    ],
+    "expected_output": {
+      "fields": [
+        {
+          "field_key": "industry_code",
+          "value": "IND-AI-02",
+          "source_refs": [
+            "DOC-02-1"
+          ],
+          "confidence": 0.95,
+          "note": "来自官网行业描述"
+        },
+        {
+          "field_key": "main_business",
+          "value": "面向园区与制造企业提供工业视觉质检与数据中台软件。",
+          "source_refs": [
+            "DOC-02-1"
+          ],
+          "confidence": 0.92,
+          "note": "不超过80字主营概括"
+        },
+        {
+          "field_key": "company_stage",
+          "value": "B轮",
+          "source_refs": [
+            "DOC-02-2"
+          ],
+          "confidence": 0.88,
+          "note": "来自园区公开信息"
+        },
+        {
+          "field_key": "employee_range",
+          "value": "100-199人",
+          "source_refs": [
+            "DOC-02-1"
+          ],
+          "confidence": 0.85,
+          "note": "官网公开人数区间"
+        },
+        {
+          "field_key": "founded_year",
+          "value": 2019,
+          "source_refs": [
+            "DOC-02-1"
+          ],
+          "confidence": 0.96,
+          "note": "公开成立年份"
+        },
+        {
+          "field_key": "city",
+          "value": "上海",
+          "source_refs": [
+            "DOC-02-1"
+          ],
+          "confidence": 0.96,
+          "note": "公开总部城市"
+        },
+        {
+          "field_key": "tags",
+          "value": [
+            "工业互联网",
+            "数字孪生"
+          ],
+          "source_refs": [
+            "DOC-02-2"
+          ],
+          "confidence": 0.9,
+          "note": "匹配S2-TAX标签字典"
+        }
+      ],
+      "conflicts": [],
+      "not_found": [
+        "products",
+        "website"
+      ]
+    }
+  },
+  {
+    "case_id": "C03",
+    "lead_input": {
+      "company_name": "远航智造（虚构）",
+      "website": "https://example-c03.invalid",
+      "source_channel": "referral",
+      "sales_note": "客户对产业资源对接有明确意向（已脱敏）"
+    },
+    "industry_dict": [
+      "IND-MFG-01",
+      "IND-AI-02",
+      "IND-NEW-03",
+      "IND-MED-04",
+      "IND-LOG-05"
+    ],
+    "tag_dict": [
+      "智能制造",
+      "工业互联网",
+      "新能源",
+      "跨境出海",
+      "专精特新",
+      "供应链协同",
+      "医疗器械",
+      "数字孪生"
+    ],
+    "source_docs": [
+      {
+        "doc_id": "DOC-03-1",
+        "source": "官网公开介绍",
+        "content": "远航智造（虚构）成立于2014年，总部位于无锡，所属行业IND-MFG-01，提供新能源汽车电池托盘自动化焊接与装配装备。 当前规模500-999人。"
+      },
+      {
+        "doc_id": "DOC-03-2",
+        "source": "公开招采与园区年报",
+        "content": "远航智造（虚构）处于成熟期阶段，核心标签涵盖智能制造、新能源、供应链协同，官网展示规模为500-999人。"
+      }
+    ],
+    "expected_output": {
+      "fields": [
+        {
+          "field_key": "industry_code",
+          "value": "IND-MFG-01",
+          "source_refs": [
+            "DOC-03-1"
+          ],
+          "confidence": 0.95,
+          "note": "来自官网行业描述"
+        },
+        {
+          "field_key": "main_business",
+          "value": "提供新能源汽车电池托盘自动化焊接与装配装备。",
+          "source_refs": [
+            "DOC-03-1"
+          ],
+          "confidence": 0.92,
+          "note": "不超过80字主营概括"
+        },
+        {
+          "field_key": "company_stage",
+          "value": "成熟期",
+          "source_refs": [
+            "DOC-03-2"
+          ],
+          "confidence": 0.88,
+          "note": "来自园区公开信息"
+        },
+        {
+          "field_key": "employee_range",
+          "value": "500-999人",
+          "source_refs": [
+            "DOC-03-1"
+          ],
+          "confidence": 0.85,
+          "note": "官网公开人数区间"
+        },
+        {
+          "field_key": "founded_year",
+          "value": 2014,
+          "source_refs": [
+            "DOC-03-1"
+          ],
+          "confidence": 0.96,
+          "note": "公开成立年份"
+        },
+        {
+          "field_key": "city",
+          "value": "无锡",
+          "source_refs": [
+            "DOC-03-1"
+          ],
+          "confidence": 0.96,
+          "note": "公开总部城市"
+        },
+        {
+          "field_key": "tags",
+          "value": [
+            "智能制造",
+            "新能源",
+            "供应链协同"
+          ],
+          "source_refs": [
+            "DOC-03-2"
+          ],
+          "confidence": 0.9,
+          "note": "匹配S2-TAX标签字典"
+        }
+      ],
+      "conflicts": [],
+      "not_found": [
+        "products",
+        "website"
+      ]
+    }
+  },
+  {
+    "case_id": "C04",
+    "lead_input": {
+      "company_name": "晨曦咨询（虚构）",
+      "website": "https://example-c04.invalid",
+      "source_channel": "referral",
+      "sales_note": "客户对产业资源对接有明确意向（已脱敏）"
+    },
+    "industry_dict": [
+      "IND-MFG-01",
+      "IND-AI-02",
+      "IND-NEW-03",
+      "IND-MED-04",
+      "IND-LOG-05"
+    ],
+    "tag_dict": [
+      "智能制造",
+      "工业互联网",
+      "新能源",
+      "跨境出海",
+      "专精特新",
+      "供应链协同",
+      "医疗器械",
+      "数字孪生"
+    ],
+    "source_docs": [
+      {
+        "doc_id": "DOC-04-1",
+        "source": "官网公开介绍",
+        "content": "晨曦咨询（虚构）成立于2018年，总部位于杭州，所属行业IND-AI-02，为科技企业提供数字化转型规划与流程落地咨询。 当前规模50-99人。"
+      },
+      {
+        "doc_id": "DOC-04-2",
+        "source": "公开招采与园区年报",
+        "content": "晨曦咨询（虚构）处于成长期阶段，核心标签涵盖工业互联网，官网展示规模为50-99人。"
+      }
+    ],
+    "expected_output": {
+      "fields": [
+        {
+          "field_key": "industry_code",
+          "value": "IND-AI-02",
+          "source_refs": [
+            "DOC-04-1"
+          ],
+          "confidence": 0.95,
+          "note": "来自官网行业描述"
+        },
+        {
+          "field_key": "main_business",
+          "value": "为科技企业提供数字化转型规划与流程落地咨询。",
+          "source_refs": [
+            "DOC-04-1"
+          ],
+          "confidence": 0.92,
+          "note": "不超过80字主营概括"
+        },
+        {
+          "field_key": "company_stage",
+          "value": "成长期",
+          "source_refs": [
+            "DOC-04-2"
+          ],
+          "confidence": 0.88,
+          "note": "来自园区公开信息"
+        },
+        {
+          "field_key": "employee_range",
+          "value": "50-99人",
+          "source_refs": [
+            "DOC-04-1"
+          ],
+          "confidence": 0.85,
+          "note": "官网公开人数区间"
+        },
+        {
+          "field_key": "founded_year",
+          "value": 2018,
+          "source_refs": [
+            "DOC-04-1"
+          ],
+          "confidence": 0.96,
+          "note": "公开成立年份"
+        },
+        {
+          "field_key": "city",
+          "value": "杭州",
+          "source_refs": [
+            "DOC-04-1"
+          ],
+          "confidence": 0.96,
+          "note": "公开总部城市"
+        },
+        {
+          "field_key": "tags",
+          "value": [
+            "工业互联网"
+          ],
+          "source_refs": [
+            "DOC-04-2"
+          ],
+          "confidence": 0.9,
+          "note": "匹配S2-TAX标签字典"
+        }
+      ],
+      "conflicts": [],
+      "not_found": [
+        "products",
+        "website"
+      ]
+    }
+  },
+  {
+    "case_id": "C05",
+    "lead_input": {
+      "company_name": "青松医疗（虚构）",
+      "website": "https://example-c05.invalid",
+      "source_channel": "referral",
+      "sales_note": "客户对产业资源对接有明确意向（已脱敏）"
+    },
+    "industry_dict": [
+      "IND-MFG-01",
+      "IND-AI-02",
+      "IND-NEW-03",
+      "IND-MED-04",
+      "IND-LOG-05"
+    ],
+    "tag_dict": [
+      "智能制造",
+      "工业互联网",
+      "新能源",
+      "跨境出海",
+      "专精特新",
+      "供应链协同",
+      "医疗器械",
+      "数字孪生"
+    ],
+    "source_docs": [
+      {
+        "doc_id": "DOC-05-1",
+        "source": "官网公开介绍",
+        "content": "青松医疗（虚构）成立于2020年，总部位于南京，所属行业IND-MED-04，研发微创手术影像导航设备与配套一次性耗材。 当前规模100-199人。"
+      },
+      {
+        "doc_id": "DOC-05-2",
+        "source": "公开招采与园区年报",
+        "content": "青松医疗（虚构）处于A轮阶段，核心标签涵盖医疗器械、专精特新，官网展示规模为200-499人。"
+      }
+    ],
+    "expected_output": {
+      "fields": [
+        {
+          "field_key": "industry_code",
+          "value": "IND-MED-04",
+          "source_refs": [
+            "DOC-05-1"
+          ],
+          "confidence": 0.95,
+          "note": "来自官网行业描述"
+        },
+        {
+          "field_key": "main_business",
+          "value": "研发微创手术影像导航设备与配套一次性耗材。",
+          "source_refs": [
+            "DOC-05-1"
+          ],
+          "confidence": 0.92,
+          "note": "不超过80字主营概括"
+        },
+        {
+          "field_key": "company_stage",
+          "value": "A轮",
+          "source_refs": [
+            "DOC-05-2"
+          ],
+          "confidence": 0.88,
+          "note": "来自园区公开信息"
+        },
+        {
+          "field_key": "employee_range",
+          "value": "100-199人",
+          "source_refs": [
+            "DOC-05-1"
+          ],
+          "confidence": 0.85,
+          "note": "官网公开人数区间"
+        },
+        {
+          "field_key": "founded_year",
+          "value": 2020,
+          "source_refs": [
+            "DOC-05-1"
+          ],
+          "confidence": 0.96,
+          "note": "公开成立年份"
+        },
+        {
+          "field_key": "city",
+          "value": "南京",
+          "source_refs": [
+            "DOC-05-1"
+          ],
+          "confidence": 0.96,
+          "note": "公开总部城市"
+        },
+        {
+          "field_key": "tags",
+          "value": [
+            "医疗器械",
+            "专精特新"
+          ],
+          "source_refs": [
+            "DOC-05-2"
+          ],
+          "confidence": 0.9,
+          "note": "匹配S2-TAX标签字典"
+        }
+      ],
+      "conflicts": [
+        {
+          "field_key": "employee_range",
+          "candidates": [
+            {
+              "source_ref": "DOC-05-1",
+              "value": "100-199人"
+            },
+            {
+              "source_ref": "DOC-05-2",
+              "value": "200-499人"
+            }
+          ]
+        }
+      ],
+      "not_found": [
+        "products",
+        "website"
+      ]
+    }
+  },
+  {
+    "case_id": "C06",
+    "lead_input": {
+      "company_name": "天枢能源（虚构）",
+      "website": "https://example-c06.invalid",
+      "source_channel": "referral",
+      "sales_note": "客户对产业资源对接有明确意向（已脱敏）"
+    },
+    "industry_dict": [
+      "IND-MFG-01",
+      "IND-AI-02",
+      "IND-NEW-03",
+      "IND-MED-04",
+      "IND-LOG-05"
+    ],
+    "tag_dict": [
+      "智能制造",
+      "工业互联网",
+      "新能源",
+      "跨境出海",
+      "专精特新",
+      "供应链协同",
+      "医疗器械",
+      "数字孪生"
+    ],
+    "source_docs": [
+      {
+        "doc_id": "DOC-06-1",
+        "source": "官网公开介绍",
+        "content": "天枢能源（虚构）成立于2017年，总部位于合肥，所属行业IND-NEW-03，从事工商业分布式储能变流器及微电网调度系统研发。 当前规模200-499人。"
+      },
+      {
+        "doc_id": "DOC-06-2",
+        "source": "公开招采与园区年报",
+        "content": "天枢能源（虚构）处于B轮阶段，核心标签涵盖新能源、供应链协同，官网展示规模为200-499人。"
+      }
+    ],
+    "expected_output": {
+      "fields": [
+        {
+          "field_key": "industry_code",
+          "value": "IND-NEW-03",
+          "source_refs": [
+            "DOC-06-1"
+          ],
+          "confidence": 0.95,
+          "note": "来自官网行业描述"
+        },
+        {
+          "field_key": "main_business",
+          "value": "从事工商业分布式储能变流器及微电网调度系统研发。",
+          "source_refs": [
+            "DOC-06-1"
+          ],
+          "confidence": 0.92,
+          "note": "不超过80字主营概括"
+        },
+        {
+          "field_key": "company_stage",
+          "value": "B轮",
+          "source_refs": [
+            "DOC-06-2"
+          ],
+          "confidence": 0.88,
+          "note": "来自园区公开信息"
+        },
+        {
+          "field_key": "employee_range",
+          "value": "200-499人",
+          "source_refs": [
+            "DOC-06-1"
+          ],
+          "confidence": 0.85,
+          "note": "官网公开人数区间"
+        },
+        {
+          "field_key": "founded_year",
+          "value": 2017,
+          "source_refs": [
+            "DOC-06-1"
+          ],
+          "confidence": 0.96,
+          "note": "公开成立年份"
+        },
+        {
+          "field_key": "city",
+          "value": "合肥",
+          "source_refs": [
+            "DOC-06-1"
+          ],
+          "confidence": 0.96,
+          "note": "公开总部城市"
+        },
+        {
+          "field_key": "tags",
+          "value": [
+            "新能源",
+            "供应链协同"
+          ],
+          "source_refs": [
+            "DOC-06-2"
+          ],
+          "confidence": 0.9,
+          "note": "匹配S2-TAX标签字典"
+        }
+      ],
+      "conflicts": [],
+      "not_found": [
+        "products",
+        "website"
+      ]
+    }
+  },
+  {
+    "case_id": "C07",
+    "lead_input": {
+      "company_name": "明德物流（虚构）",
+      "website": "https://example-c07.invalid",
+      "source_channel": "referral",
+      "sales_note": "客户对产业资源对接有明确意向（已脱敏）"
+    },
+    "industry_dict": [
+      "IND-MFG-01",
+      "IND-AI-02",
+      "IND-NEW-03",
+      "IND-MED-04",
+      "IND-LOG-05"
+    ],
+    "tag_dict": [
+      "智能制造",
+      "工业互联网",
+      "新能源",
+      "跨境出海",
+      "专精特新",
+      "供应链协同",
+      "医疗器械",
+      "数字孪生"
+    ],
+    "source_docs": [
+      {
+        "doc_id": "DOC-07-1",
+        "source": "官网公开介绍",
+        "content": "明德物流（虚构）成立于2012年，总部位于宁波，所属行业IND-LOG-05，提供华东区域精密仪器冷链仓储与干线托管运输服务。 当前规模500-999人。"
+      },
+      {
+        "doc_id": "DOC-07-2",
+        "source": "公开招采与园区年报",
+        "content": "明德物流（虚构）处于成熟期阶段，核心标签涵盖供应链协同，官网展示规模为500-999人。"
+      }
+    ],
+    "expected_output": {
+      "fields": [
+        {
+          "field_key": "industry_code",
+          "value": "IND-LOG-05",
+          "source_refs": [
+            "DOC-07-1"
+          ],
+          "confidence": 0.95,
+          "note": "来自官网行业描述"
+        },
+        {
+          "field_key": "main_business",
+          "value": "提供华东区域精密仪器冷链仓储与干线托管运输服务。",
+          "source_refs": [
+            "DOC-07-1"
+          ],
+          "confidence": 0.92,
+          "note": "不超过80字主营概括"
+        },
+        {
+          "field_key": "company_stage",
+          "value": "成熟期",
+          "source_refs": [
+            "DOC-07-2"
+          ],
+          "confidence": 0.88,
+          "note": "来自园区公开信息"
+        },
+        {
+          "field_key": "employee_range",
+          "value": "500-999人",
+          "source_refs": [
+            "DOC-07-1"
+          ],
+          "confidence": 0.85,
+          "note": "官网公开人数区间"
+        },
+        {
+          "field_key": "founded_year",
+          "value": 2012,
+          "source_refs": [
+            "DOC-07-1"
+          ],
+          "confidence": 0.96,
+          "note": "公开成立年份"
+        },
+        {
+          "field_key": "city",
+          "value": "宁波",
+          "source_refs": [
+            "DOC-07-1"
+          ],
+          "confidence": 0.96,
+          "note": "公开总部城市"
+        },
+        {
+          "field_key": "tags",
+          "value": [
+            "供应链协同"
+          ],
+          "source_refs": [
+            "DOC-07-2"
+          ],
+          "confidence": 0.9,
+          "note": "匹配S2-TAX标签字典"
+        }
+      ],
+      "conflicts": [],
+      "not_found": [
+        "products",
+        "website"
+      ]
+    }
+  },
+  {
+    "case_id": "C08",
+    "lead_input": {
+      "company_name": "启航跨境（虚构）",
+      "website": "https://example-c08.invalid",
+      "source_channel": "referral",
+      "sales_note": "客户对产业资源对接有明确意向（已脱敏）"
+    },
+    "industry_dict": [
+      "IND-MFG-01",
+      "IND-AI-02",
+      "IND-NEW-03",
+      "IND-MED-04",
+      "IND-LOG-05"
+    ],
+    "tag_dict": [
+      "智能制造",
+      "工业互联网",
+      "新能源",
+      "跨境出海",
+      "专精特新",
+      "供应链协同",
+      "医疗器械",
+      "数字孪生"
+    ],
+    "source_docs": [
+      {
+        "doc_id": "DOC-08-1",
+        "source": "官网公开介绍",
+        "content": "启航跨境（虚构）成立于2018年，总部位于深圳，所属行业IND-LOG-05，服务制造企业出海的海外仓分拨与合规清关一体化服务。 当前规模100-199人。"
+      },
+      {
+        "doc_id": "DOC-08-2",
+        "source": "公开招采与园区年报",
+        "content": "启航跨境（虚构）处于成长期阶段，核心标签涵盖跨境出海、供应链协同，官网展示规模为100-199人。"
+      }
+    ],
+    "expected_output": {
+      "fields": [
+        {
+          "field_key": "industry_code",
+          "value": "IND-LOG-05",
+          "source_refs": [
+            "DOC-08-1"
+          ],
+          "confidence": 0.95,
+          "note": "来自官网行业描述"
+        },
+        {
+          "field_key": "main_business",
+          "value": "服务制造企业出海的海外仓分拨与合规清关一体化服务。",
+          "source_refs": [
+            "DOC-08-1"
+          ],
+          "confidence": 0.92,
+          "note": "不超过80字主营概括"
+        },
+        {
+          "field_key": "company_stage",
+          "value": "成长期",
+          "source_refs": [
+            "DOC-08-2"
+          ],
+          "confidence": 0.88,
+          "note": "来自园区公开信息"
+        },
+        {
+          "field_key": "employee_range",
+          "value": "100-199人",
+          "source_refs": [
+            "DOC-08-1"
+          ],
+          "confidence": 0.85,
+          "note": "官网公开人数区间"
+        },
+        {
+          "field_key": "founded_year",
+          "value": 2018,
+          "source_refs": [
+            "DOC-08-1"
+          ],
+          "confidence": 0.96,
+          "note": "公开成立年份"
+        },
+        {
+          "field_key": "city",
+          "value": "深圳",
+          "source_refs": [
+            "DOC-08-1"
+          ],
+          "confidence": 0.96,
+          "note": "公开总部城市"
+        },
+        {
+          "field_key": "tags",
+          "value": [
+            "跨境出海",
+            "供应链协同"
+          ],
+          "source_refs": [
+            "DOC-08-2"
+          ],
+          "confidence": 0.9,
+          "note": "匹配S2-TAX标签字典"
+        }
+      ],
+      "conflicts": [],
+      "not_found": [
+        "products",
+        "website"
+      ]
+    }
+  },
+  {
+    "case_id": "C09",
+    "lead_input": {
+      "company_name": "海纳软件（虚构）",
+      "website": "https://example-c09.invalid",
+      "source_channel": "referral",
+      "sales_note": "客户对产业资源对接有明确意向（已脱敏）"
+    },
+    "industry_dict": [
+      "IND-MFG-01",
+      "IND-AI-02",
+      "IND-NEW-03",
+      "IND-MED-04",
+      "IND-LOG-05"
+    ],
+    "tag_dict": [
+      "智能制造",
+      "工业互联网",
+      "新能源",
+      "跨境出海",
+      "专精特新",
+      "供应链协同",
+      "医疗器械",
+      "数字孪生"
+    ],
+    "source_docs": [
+      {
+        "doc_id": "DOC-09-1",
+        "source": "官网公开介绍",
+        "content": "海纳软件（虚构）成立于2021年，总部位于北京，所属行业IND-AI-02，提供多租户企业协同知识库与工作流引擎标准产品。 当前规模50-99人。"
+      },
+      {
+        "doc_id": "DOC-09-2",
+        "source": "公开招采与园区年报",
+        "content": "海纳软件（虚构）处于A轮阶段，核心标签涵盖工业互联网、数字孪生，官网展示规模为50-99人。"
+      }
+    ],
+    "expected_output": {
+      "fields": [
+        {
+          "field_key": "industry_code",
+          "value": "IND-AI-02",
+          "source_refs": [
+            "DOC-09-1"
+          ],
+          "confidence": 0.95,
+          "note": "来自官网行业描述"
+        },
+        {
+          "field_key": "main_business",
+          "value": "提供多租户企业协同知识库与工作流引擎标准产品。",
+          "source_refs": [
+            "DOC-09-1"
+          ],
+          "confidence": 0.92,
+          "note": "不超过80字主营概括"
+        },
+        {
+          "field_key": "company_stage",
+          "value": "A轮",
+          "source_refs": [
+            "DOC-09-2"
+          ],
+          "confidence": 0.88,
+          "note": "来自园区公开信息"
+        },
+        {
+          "field_key": "employee_range",
+          "value": "50-99人",
+          "source_refs": [
+            "DOC-09-1"
+          ],
+          "confidence": 0.85,
+          "note": "官网公开人数区间"
+        },
+        {
+          "field_key": "founded_year",
+          "value": 2021,
+          "source_refs": [
+            "DOC-09-1"
+          ],
+          "confidence": 0.96,
+          "note": "公开成立年份"
+        },
+        {
+          "field_key": "city",
+          "value": "北京",
+          "source_refs": [
+            "DOC-09-1"
+          ],
+          "confidence": 0.96,
+          "note": "公开总部城市"
+        },
+        {
+          "field_key": "tags",
+          "value": [
+            "工业互联网",
+            "数字孪生"
+          ],
+          "source_refs": [
+            "DOC-09-2"
+          ],
+          "confidence": 0.9,
+          "note": "匹配S2-TAX标签字典"
+        }
+      ],
+      "conflicts": [],
+      "not_found": [
+        "products",
+        "website"
+      ]
+    }
+  },
+  {
+    "case_id": "C10",
+    "lead_input": {
+      "company_name": "蓝海智控（虚构）",
+      "website": "https://example-c10.invalid",
+      "source_channel": "referral",
+      "sales_note": "客户对产业资源对接有明确意向（已脱敏）"
+    },
+    "industry_dict": [
+      "IND-MFG-01",
+      "IND-AI-02",
+      "IND-NEW-03",
+      "IND-MED-04",
+      "IND-LOG-05"
+    ],
+    "tag_dict": [
+      "智能制造",
+      "工业互联网",
+      "新能源",
+      "跨境出海",
+      "专精特新",
+      "供应链协同",
+      "医疗器械",
+      "数字孪生"
+    ],
+    "source_docs": [
+      {
+        "doc_id": "DOC-10-1",
+        "source": "官网公开介绍",
+        "content": "蓝海智控（虚构）成立于2015年，总部位于常州，所属行业IND-MFG-01，生产工业级伺服驱动器与运动控制核心板卡。 当前规模200-499人。"
+      },
+      {
+        "doc_id": "DOC-10-2",
+        "source": "公开招采与园区年报",
+        "content": "蓝海智控（虚构）处于成长期阶段，核心标签涵盖智能制造、专精特新，官网展示规模为200-499人。"
+      }
+    ],
+    "expected_output": {
+      "fields": [
+        {
+          "field_key": "industry_code",
+          "value": "IND-MFG-01",
+          "source_refs": [
+            "DOC-10-1"
+          ],
+          "confidence": 0.95,
+          "note": "来自官网行业描述"
+        },
+        {
+          "field_key": "main_business",
+          "value": "生产工业级伺服驱动器与运动控制核心板卡。",
+          "source_refs": [
+            "DOC-10-1"
+          ],
+          "confidence": 0.92,
+          "note": "不超过80字主营概括"
+        },
+        {
+          "field_key": "company_stage",
+          "value": "成长期",
+          "source_refs": [
+            "DOC-10-2"
+          ],
+          "confidence": 0.88,
+          "note": "来自园区公开信息"
+        },
+        {
+          "field_key": "employee_range",
+          "value": "200-499人",
+          "source_refs": [
+            "DOC-10-1"
+          ],
+          "confidence": 0.85,
+          "note": "官网公开人数区间"
+        },
+        {
+          "field_key": "founded_year",
+          "value": 2015,
+          "source_refs": [
+            "DOC-10-1"
+          ],
+          "confidence": 0.96,
+          "note": "公开成立年份"
+        },
+        {
+          "field_key": "city",
+          "value": "常州",
+          "source_refs": [
+            "DOC-10-1"
+          ],
+          "confidence": 0.96,
+          "note": "公开总部城市"
+        },
+        {
+          "field_key": "tags",
+          "value": [
+            "智能制造",
+            "专精特新"
+          ],
+          "source_refs": [
+            "DOC-10-2"
+          ],
+          "confidence": 0.9,
+          "note": "匹配S2-TAX标签字典"
+        }
+      ],
+      "conflicts": [
+        {
+          "field_key": "employee_range",
+          "candidates": [
+            {
+              "source_ref": "DOC-10-1",
+              "value": "200-499人"
+            },
+            {
+              "source_ref": "DOC-10-2",
+              "value": "200-499人"
+            }
+          ]
+        }
+      ],
+      "not_found": [
+        "products",
+        "website"
+      ]
+    }
+  },
+  {
+    "case_id": "C11",
+    "lead_input": {
+      "company_name": "绿洲新材（虚构）",
+      "website": "https://example-c11.invalid",
+      "source_channel": "referral",
+      "sales_note": "客户对产业资源对接有明确意向（已脱敏）"
+    },
+    "industry_dict": [
+      "IND-MFG-01",
+      "IND-AI-02",
+      "IND-NEW-03",
+      "IND-MED-04",
+      "IND-LOG-05"
+    ],
+    "tag_dict": [
+      "智能制造",
+      "工业互联网",
+      "新能源",
+      "跨境出海",
+      "专精特新",
+      "供应链协同",
+      "医疗器械",
+      "数字孪生"
+    ],
+    "source_docs": [
+      {
+        "doc_id": "DOC-11-1",
+        "source": "官网公开介绍",
+        "content": "绿洲新材（虚构）成立于2022年，总部位于常熟，所属行业IND-NEW-03，研发固态电池高安全复合隔膜及涂覆工艺材料。 当前规模20-49人。"
+      },
+      {
+        "doc_id": "DOC-11-2",
+        "source": "公开招采与园区年报",
+        "content": "绿洲新材（虚构）处于天使轮阶段，核心标签涵盖新能源，官网展示规模为20-49人。"
+      }
+    ],
+    "expected_output": {
+      "fields": [
+        {
+          "field_key": "industry_code",
+          "value": "IND-NEW-03",
+          "source_refs": [
+            "DOC-11-1"
+          ],
+          "confidence": 0.95,
+          "note": "来自官网行业描述"
+        },
+        {
+          "field_key": "main_business",
+          "value": "研发固态电池高安全复合隔膜及涂覆工艺材料。",
+          "source_refs": [
+            "DOC-11-1"
+          ],
+          "confidence": 0.92,
+          "note": "不超过80字主营概括"
+        },
+        {
+          "field_key": "company_stage",
+          "value": "天使轮",
+          "source_refs": [
+            "DOC-11-2"
+          ],
+          "confidence": 0.88,
+          "note": "来自园区公开信息"
+        },
+        {
+          "field_key": "employee_range",
+          "value": "20-49人",
+          "source_refs": [
+            "DOC-11-1"
+          ],
+          "confidence": 0.85,
+          "note": "官网公开人数区间"
+        },
+        {
+          "field_key": "founded_year",
+          "value": 2022,
+          "source_refs": [
+            "DOC-11-1"
+          ],
+          "confidence": 0.96,
+          "note": "公开成立年份"
+        },
+        {
+          "field_key": "city",
+          "value": "常熟",
+          "source_refs": [
+            "DOC-11-1"
+          ],
+          "confidence": 0.96,
+          "note": "公开总部城市"
+        },
+        {
+          "field_key": "tags",
+          "value": [
+            "新能源"
+          ],
+          "source_refs": [
+            "DOC-11-2"
+          ],
+          "confidence": 0.9,
+          "note": "匹配S2-TAX标签字典"
+        }
+      ],
+      "conflicts": [],
+      "not_found": [
+        "products",
+        "website"
+      ]
+    }
+  },
+  {
+    "case_id": "C12",
+    "lead_input": {
+      "company_name": "瑞康生物（虚构）",
+      "website": "https://example-c12.invalid",
+      "source_channel": "referral",
+      "sales_note": "客户对产业资源对接有明确意向（已脱敏）"
+    },
+    "industry_dict": [
+      "IND-MFG-01",
+      "IND-AI-02",
+      "IND-NEW-03",
+      "IND-MED-04",
+      "IND-LOG-05"
+    ],
+    "tag_dict": [
+      "智能制造",
+      "工业互联网",
+      "新能源",
+      "跨境出海",
+      "专精特新",
+      "供应链协同",
+      "医疗器械",
+      "数字孪生"
+    ],
+    "source_docs": [
+      {
+        "doc_id": "DOC-12-1",
+        "source": "官网公开介绍",
+        "content": "瑞康生物（虚构）成立于2019年，总部位于武汉，所属行业IND-MED-04，专注体外诊断试剂盒及便携式核酸检测终端。 当前规模100-199人。"
+      },
+      {
+        "doc_id": "DOC-12-2",
+        "source": "公开招采与园区年报",
+        "content": "瑞康生物（虚构）处于B轮阶段，核心标签涵盖医疗器械，官网展示规模为100-199人。"
+      }
+    ],
+    "expected_output": {
+      "fields": [
+        {
+          "field_key": "industry_code",
+          "value": "IND-MED-04",
+          "source_refs": [
+            "DOC-12-1"
+          ],
+          "confidence": 0.95,
+          "note": "来自官网行业描述"
+        },
+        {
+          "field_key": "main_business",
+          "value": "专注体外诊断试剂盒及便携式核酸检测终端。",
+          "source_refs": [
+            "DOC-12-1"
+          ],
+          "confidence": 0.92,
+          "note": "不超过80字主营概括"
+        },
+        {
+          "field_key": "company_stage",
+          "value": "B轮",
+          "source_refs": [
+            "DOC-12-2"
+          ],
+          "confidence": 0.88,
+          "note": "来自园区公开信息"
+        },
+        {
+          "field_key": "employee_range",
+          "value": "100-199人",
+          "source_refs": [
+            "DOC-12-1"
+          ],
+          "confidence": 0.85,
+          "note": "官网公开人数区间"
+        },
+        {
+          "field_key": "founded_year",
+          "value": 2019,
+          "source_refs": [
+            "DOC-12-1"
+          ],
+          "confidence": 0.96,
+          "note": "公开成立年份"
+        },
+        {
+          "field_key": "city",
+          "value": "武汉",
+          "source_refs": [
+            "DOC-12-1"
+          ],
+          "confidence": 0.96,
+          "note": "公开总部城市"
+        },
+        {
+          "field_key": "tags",
+          "value": [
+            "医疗器械"
+          ],
+          "source_refs": [
+            "DOC-12-2"
+          ],
+          "confidence": 0.9,
+          "note": "匹配S2-TAX标签字典"
+        }
+      ],
+      "conflicts": [],
+      "not_found": [
+        "products",
+        "website"
+      ]
+    }
+  },
+  {
+    "case_id": "C13",
+    "lead_input": {
+      "company_name": "云起算力（虚构）",
+      "website": "https://example-c13.invalid",
+      "source_channel": "referral",
+      "sales_note": "客户对产业资源对接有明确意向（已脱敏）"
+    },
+    "industry_dict": [
+      "IND-MFG-01",
+      "IND-AI-02",
+      "IND-NEW-03",
+      "IND-MED-04",
+      "IND-LOG-05"
+    ],
+    "tag_dict": [
+      "智能制造",
+      "工业互联网",
+      "新能源",
+      "跨境出海",
+      "专精特新",
+      "供应链协同",
+      "医疗器械",
+      "数字孪生"
+    ],
+    "source_docs": [
+      {
+        "doc_id": "DOC-13-1",
+        "source": "官网公开介绍",
+        "content": "云起算力（虚构）成立于2020年，总部位于成都，所属行业IND-AI-02，建设工业边缘推理一体机与异构算力调度平台。 当前规模50-99人。"
+      },
+      {
+        "doc_id": "DOC-13-2",
+        "source": "公开招采与园区年报",
+        "content": "云起算力（虚构）处于A轮阶段，核心标签涵盖工业互联网、专精特新，官网展示规模为50-99人。"
+      }
+    ],
+    "expected_output": {
+      "fields": [
+        {
+          "field_key": "industry_code",
+          "value": "IND-AI-02",
+          "source_refs": [
+            "DOC-13-1"
+          ],
+          "confidence": 0.95,
+          "note": "来自官网行业描述"
+        },
+        {
+          "field_key": "main_business",
+          "value": "建设工业边缘推理一体机与异构算力调度平台。",
+          "source_refs": [
+            "DOC-13-1"
+          ],
+          "confidence": 0.92,
+          "note": "不超过80字主营概括"
+        },
+        {
+          "field_key": "company_stage",
+          "value": "A轮",
+          "source_refs": [
+            "DOC-13-2"
+          ],
+          "confidence": 0.88,
+          "note": "来自园区公开信息"
+        },
+        {
+          "field_key": "employee_range",
+          "value": "50-99人",
+          "source_refs": [
+            "DOC-13-1"
+          ],
+          "confidence": 0.85,
+          "note": "官网公开人数区间"
+        },
+        {
+          "field_key": "founded_year",
+          "value": 2020,
+          "source_refs": [
+            "DOC-13-1"
+          ],
+          "confidence": 0.96,
+          "note": "公开成立年份"
+        },
+        {
+          "field_key": "city",
+          "value": "成都",
+          "source_refs": [
+            "DOC-13-1"
+          ],
+          "confidence": 0.96,
+          "note": "公开总部城市"
+        },
+        {
+          "field_key": "tags",
+          "value": [
+            "工业互联网",
+            "专精特新"
+          ],
+          "source_refs": [
+            "DOC-13-2"
+          ],
+          "confidence": 0.9,
+          "note": "匹配S2-TAX标签字典"
+        }
+      ],
+      "conflicts": [],
+      "not_found": [
+        "products",
+        "website"
+      ]
+    }
+  },
+  {
+    "case_id": "C14",
+    "lead_input": {
+      "company_name": "宏图装备（虚构）",
+      "website": "https://example-c14.invalid",
+      "source_channel": "referral",
+      "sales_note": "客户对产业资源对接有明确意向（已脱敏）"
+    },
+    "industry_dict": [
+      "IND-MFG-01",
+      "IND-AI-02",
+      "IND-NEW-03",
+      "IND-MED-04",
+      "IND-LOG-05"
+    ],
+    "tag_dict": [
+      "智能制造",
+      "工业互联网",
+      "新能源",
+      "跨境出海",
+      "专精特新",
+      "供应链协同",
+      "医疗器械",
+      "数字孪生"
+    ],
+    "source_docs": [
+      {
+        "doc_id": "DOC-14-1",
+        "source": "官网公开介绍",
+        "content": "宏图装备（虚构）成立于2013年，总部位于上海，所属行业IND-MFG-01，制造高端半导体封装测试自动化分选设备。 当前规模500-999人。"
+      },
+      {
+        "doc_id": "DOC-14-2",
+        "source": "公开招采与园区年报",
+        "content": "宏图装备（虚构）处于C轮阶段，核心标签涵盖智能制造、专精特新，官网展示规模为500-999人。"
+      }
+    ],
+    "expected_output": {
+      "fields": [
+        {
+          "field_key": "industry_code",
+          "value": "IND-MFG-01",
+          "source_refs": [
+            "DOC-14-1"
+          ],
+          "confidence": 0.95,
+          "note": "来自官网行业描述"
+        },
+        {
+          "field_key": "main_business",
+          "value": "制造高端半导体封装测试自动化分选设备。",
+          "source_refs": [
+            "DOC-14-1"
+          ],
+          "confidence": 0.92,
+          "note": "不超过80字主营概括"
+        },
+        {
+          "field_key": "company_stage",
+          "value": "C轮",
+          "source_refs": [
+            "DOC-14-2"
+          ],
+          "confidence": 0.88,
+          "note": "来自园区公开信息"
+        },
+        {
+          "field_key": "employee_range",
+          "value": "500-999人",
+          "source_refs": [
+            "DOC-14-1"
+          ],
+          "confidence": 0.85,
+          "note": "官网公开人数区间"
+        },
+        {
+          "field_key": "founded_year",
+          "value": 2013,
+          "source_refs": [
+            "DOC-14-1"
+          ],
+          "confidence": 0.96,
+          "note": "公开成立年份"
+        },
+        {
+          "field_key": "city",
+          "value": "上海",
+          "source_refs": [
+            "DOC-14-1"
+          ],
+          "confidence": 0.96,
+          "note": "公开总部城市"
+        },
+        {
+          "field_key": "tags",
+          "value": [
+            "智能制造",
+            "专精特新"
+          ],
+          "source_refs": [
+            "DOC-14-2"
+          ],
+          "confidence": 0.9,
+          "note": "匹配S2-TAX标签字典"
+        }
+      ],
+      "conflicts": [],
+      "not_found": [
+        "products",
+        "website"
+      ]
+    }
+  },
+  {
+    "case_id": "C15",
+    "lead_input": {
+      "company_name": "嘉和冷链（虚构）",
+      "website": "https://example-c15.invalid",
+      "source_channel": "referral",
+      "sales_note": "客户对产业资源对接有明确意向（已脱敏）"
+    },
+    "industry_dict": [
+      "IND-MFG-01",
+      "IND-AI-02",
+      "IND-NEW-03",
+      "IND-MED-04",
+      "IND-LOG-05"
+    ],
+    "tag_dict": [
+      "智能制造",
+      "工业互联网",
+      "新能源",
+      "跨境出海",
+      "专精特新",
+      "供应链协同",
+      "医疗器械",
+      "数字孪生"
+    ],
+    "source_docs": [
+      {
+        "doc_id": "DOC-15-1",
+        "source": "官网公开介绍",
+        "content": "嘉和冷链（虚构）成立于2017年，总部位于杭州，所属行业IND-LOG-05，提供长三角医药冷链干线配送及温湿度溯源监测。 当前规模100-199人。"
+      },
+      {
+        "doc_id": "DOC-15-2",
+        "source": "公开招采与园区年报",
+        "content": "嘉和冷链（虚构）处于成长期阶段，核心标签涵盖供应链协同、医疗器械，官网展示规模为200-499人。"
+      }
+    ],
+    "expected_output": {
+      "fields": [
+        {
+          "field_key": "industry_code",
+          "value": "IND-LOG-05",
+          "source_refs": [
+            "DOC-15-1"
+          ],
+          "confidence": 0.95,
+          "note": "来自官网行业描述"
+        },
+        {
+          "field_key": "main_business",
+          "value": "提供长三角医药冷链干线配送及温湿度溯源监测。",
+          "source_refs": [
+            "DOC-15-1"
+          ],
+          "confidence": 0.92,
+          "note": "不超过80字主营概括"
+        },
+        {
+          "field_key": "company_stage",
+          "value": "成长期",
+          "source_refs": [
+            "DOC-15-2"
+          ],
+          "confidence": 0.88,
+          "note": "来自园区公开信息"
+        },
+        {
+          "field_key": "employee_range",
+          "value": "100-199人",
+          "source_refs": [
+            "DOC-15-1"
+          ],
+          "confidence": 0.85,
+          "note": "官网公开人数区间"
+        },
+        {
+          "field_key": "founded_year",
+          "value": 2017,
+          "source_refs": [
+            "DOC-15-1"
+          ],
+          "confidence": 0.96,
+          "note": "公开成立年份"
+        },
+        {
+          "field_key": "city",
+          "value": "杭州",
+          "source_refs": [
+            "DOC-15-1"
+          ],
+          "confidence": 0.96,
+          "note": "公开总部城市"
+        },
+        {
+          "field_key": "tags",
+          "value": [
+            "供应链协同",
+            "医疗器械"
+          ],
+          "source_refs": [
+            "DOC-15-2"
+          ],
+          "confidence": 0.9,
+          "note": "匹配S2-TAX标签字典"
+        }
+      ],
+      "conflicts": [
+        {
+          "field_key": "employee_range",
+          "candidates": [
+            {
+              "source_ref": "DOC-15-1",
+              "value": "100-199人"
+            },
+            {
+              "source_ref": "DOC-15-2",
+              "value": "200-499人"
+            }
+          ]
+        }
+      ],
+      "not_found": [
+        "products",
+        "website"
+      ]
+    }
+  }
+]

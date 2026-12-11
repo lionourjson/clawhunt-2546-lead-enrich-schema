@@ -1,0 +1,10 @@
+task_type: lead_enrich
+version: v1
+schema_ref: schemas/sai/lead_enrich.v1.json
+review_level: L1
+review_assignee: lead_owner
+max_main_business_chars: 80
+max_tags_count: 5
+allow_money_fields: false
+allow_contact_fields: false
+dependency_stub: S2-TAX

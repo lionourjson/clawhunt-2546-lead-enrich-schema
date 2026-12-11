@@ -1,0 +1,9 @@
+[project]
+name = "clawhunt-2546-lead-enrich-schema"
+version = "0.1.0"
+description = "会员空间平台 · 企业信息补全提示词与带来源引用的输出 Schema"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "schemas/sai/lead_enrich.v1.json",
+  "title": "LeadEnrichOutputV1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["fields", "conflicts", "not_found"],
+  "properties": {
+    "fields": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["field_key", "value", "source_refs", "confidence", "note"],
+        "properties": {
+          "field_key": {
+            "type": "string",
+            "enum": [
+              "industry_code",
+              "main_business",
+              "products",
+              "company_stage",
+              "employee_range",
+              "founded_year",
+              "city",
+              "website",
+              "tags"
+            ]
+          },
+          "value": {
+            "oneOf": [
+              { "type": "string" },
+              { "type": "integer" },
+              {
+                "type": "array",
+                "maxItems": 5,
+                "items": { "type": "string" }
+              }
+            ]
+          },
+          "source_refs": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 1.0
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "conflicts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["field_key", "candidates"],
+        "properties": {
+          "field_key": { "type": "string" },
+          "candidates": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["source_ref", "value"],
+              "properties": {
+                "source_ref": { "type": "string", "minLength": 1 },
+                "value": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "not_found": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "industry_code",
+          "main_business",
+          "products",
+          "company_stage",
+          "employee_range",
+          "founded_year",
+          "city",
+          "website",
+          "tags"
+        ]
+      }
+    }
+  }
+}
